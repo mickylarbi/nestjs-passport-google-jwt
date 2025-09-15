@@ -6,6 +6,8 @@ import { JwtConfigService } from 'src/jwt/jwt-config.service';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { GoogleStrategy } from './google.strategy';
+import { UserModule } from 'src/user/user.module';
+import { JwtStrategy } from './jwt.strategy';
 
 @Module({
     imports: [
@@ -13,9 +15,10 @@ import { GoogleStrategy } from './google.strategy';
         JwtModule.registerAsync({
             imports: [JwtConfigModule],
             useExisting: JwtConfigService,
-        })
+        }),
+        UserModule
     ],
     controllers: [AuthController],
-    providers: [AuthService, GoogleStrategy]
+    providers: [AuthService, GoogleStrategy, JwtStrategy]
 })
 export class AuthModule { }

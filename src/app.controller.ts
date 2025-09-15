@@ -3,12 +3,4 @@ import { AppService } from './app.service';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 
 @Controller()
-export class AppController {
-  constructor(private readonly appService: AppService) { }
-
-  @UseGuards(JwtAuthGuard)
-  @Get('protected')
-  getProfile(@Req() req) {
-    return req.user;
-  }
-}
+export class AppController { }

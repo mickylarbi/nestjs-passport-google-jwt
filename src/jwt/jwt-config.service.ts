@@ -8,8 +8,8 @@ export class JwtConfigService implements JwtOptionsFactory {
 
     createJwtOptions(): Promise<JwtModuleOptions> | JwtModuleOptions {
         return {
-            secret: this.configService.get<string>('JWT_SECRET'),
+            secret: this.configService.get<string>('ACCESS_TOKEN_SECRET'),
             signOptions: { expiresIn: '1h' },
         }
     }
-} 
+}
